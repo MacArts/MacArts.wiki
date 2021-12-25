@@ -17,14 +17,15 @@ How to set up the site for local development. A terminal is required.
 - Git
 - `netlify` via [node.js](https://nodejs.org/en/download/) (`npm install -g netlify-cli`)
 - [Git LFS](https://git-lfs.github.com/)
-- [jekyll](https://jekyllrb.com/docs/installation/)
-- [bundler](https://bundler.io/)
+- [ruby](https://www.ruby-lang.org/en/)
+- [bundler](https://bundler.io/) via `gem install bundler` (requires ruby)
 
 ### Steps
 Clone the repo.
 
 Then, run the following in the terminal in the repo directory:
 
+0. `bundle install` *(this can be run before or after the following steps)*
 1. `netlify login` . Use the netlify account credentials.
 2. `netlify link` . Select the first option (`use current git remote origin`) unless otherwise instructed. 
 3. `netlify lm:install`
