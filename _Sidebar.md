@@ -9,4 +9,6 @@ Much of the site content can be updated in the admin interface:
 * [Department info](How-to-Edit-Department-Pages)
 
 ## For Developers
-Here's [some dev commands](Dev-Commands).
+Here's some [dev commands](Dev-Commands).
+
+[Installation instructions](Installation)

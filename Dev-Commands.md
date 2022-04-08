@@ -9,25 +9,33 @@ Here are some useful commands if you are working on development for the site:
 | `jekyll build`                     | This builds the site into the `_site` directory. |
 
 
-## Installation
+## Netlify Admin
 
-How to set up the site for local development. A terminal is required.
+Some resources:
+* [Widgets](https://www.netlifycms.org/docs/widgets) - sets the data type and interface for input fields
+* [Collection types](https://www.netlifycms.org/docs/collection-types/) - configuring the actual input fields
+* [General configuration options](https://www.netlifycms.org/docs/configuration-options/) for the `config.yml` file
 
-### Pre-requisites:
-- Git
-- `netlify` via [node.js](https://nodejs.org/en/download/) (`npm install -g netlify-cli`)
-- [Git LFS](https://git-lfs.github.com/)
-- [ruby](https://www.ruby-lang.org/en/)
-- [bundler](https://bundler.io/) via `gem install bundler` (requires ruby)
 
-### Steps
-Clone the repo.
+### Local Testing
 
-Then, run the following in the terminal in the repo directory:
+When configuring the Netlify admin page (`admin/config.yml`), you may want to test it locally. To do so:
 
-0. `bundle install` *(this can be run before or after the following steps)*
-1. `netlify login` . Use the netlify account credentials.
-2. `netlify link` . Select the first option (`use current git remote origin`) unless otherwise instructed. 
-3. `netlify lm:install`
-4. Refresh environment variables, or re-open the terminal session. 
-5. `git lfs fetch origin main`
+1. Add, but **do not commit**, this line to the config file (e.g. above the `collections` key):
+```yaml
+local_backend: true
+```
+
+2. In the root directory of the repo, run this to start a proxy backend:
+```bash
+npx netlify-cms-proxy-server
+```
+*npx comes with [node.js](https://nodejs.dev/download/).*
+
+3. Run the site (`bundle exec jekyll serve`)
+
+4. Go to `localhost:4000/admin/` and enter the remote url to the Netlify site. Then, enter the login credentials.
+
+5. You should be able to test your config changes locally without changing the remote repository. Try adding or updating an item.
+
+[Source / relevant link](https://www.netlifycms.org/docs/beta-features/#working-with-a-local-git-repository)
