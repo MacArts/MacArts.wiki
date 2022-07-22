@@ -9,6 +9,8 @@ Much of the site content can be updated in the admin interface:
 * [Department info](How-to-Edit-Department-Pages)
 
 ## For Developers
-Here's some [dev commands](Dev-Commands).
+* Some [dev commands](Dev-Commands)
+* How to [configure the Calendar](Configuring-the-Calendar)
+* [Events management](Managing-Events)
 
 [Installation instructions](Installation)
